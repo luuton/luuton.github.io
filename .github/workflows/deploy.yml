@@ -1,17 +1,17 @@
-# 双仓部署：内容仓推送 → 本代码仓重新构建 → 推送到 gh-pages 分支 → Pages 发布。
+# 双仓部署：内容仓推送 → 本代码仓重新构建 → 推送到 gh-page 分支 → Pages 发布。
 #
 # 内容不在本仓库：文章、配置与图片存放在 CONTENT_REPOSITORY，构建前由
 # `pnpm content:sync` 物化到 src/content、src/config 等标准路径。
 # 内容仓那边的 .github/workflows/trigger-build.yml 会发 repository_dispatch
 # 事件唤醒本流水线（需要内容仓配置 secrets.DISPATCH_TOKEN）。
 #
-# 部署方式：构建产物 dist/ 推送到本仓库的 `gh-pages` 分支，GitHub Pages
-# 从该分支发布。Astro 源码（含 .astro 的 `{...}`）永远不进 gh-pages，
+# 部署方式：构建产物 dist/ 推送到本仓库的 `gh-page` 分支，GitHub Pages
+# 从该分支发布。Astro 源码（含 .astro 的 `{...}`）永远不进 gh-page，
 # 因此不会触发 Jekyll 的 YAML 解析错误。
 #
 # 启用前提（只需配置一次）：
 #   Settings > Pages > Build and deployment > Source
-#   选择 "Deploy from a branch"，Branch 选 `gh-pages` / root。
+#   选择 "Deploy from a branch"，Branch 选 `gh-page` / root。
 #   （也可选 "GitHub Actions"，那是另一条路径；本工作流推送分支，
 #     与之配套的是上面的分支部署方式。）
 
@@ -20,11 +20,6 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "docs/**"
-      - "rules/**"
-      - "README*.md"
-      - "*.md"
   # 内容仓推送后由 trigger-build.yml 发来的事件。
   repository_dispatch:
     types: [content-updated]
@@ -132,14 +127,14 @@ jobs:
           test -d dist/_astro || { echo "dist/_astro missing" >&2; exit 1; }
           test -f dist/.nojekyll
 
-      # 把 dist/ 推送到 gh-pages 分支。该分支只含构建产物，
+      # 把 dist/ 推送到 gh-page 分支。该分支只含构建产物，
       # 不包含任何 Astro 源码，因此 Jekyll 不会参与解析。
-      - name: Deploy to gh-pages
+      - name: Deploy to gh-page
         uses: peaceiris/actions-gh-pages@329bcc8f12caed2cefe5a5b80781499a6f3b361b # v4.0.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
-          publish_branch: gh-pages
+          publish_branch: gh-page
           # 每次构建都是全量产物，强制覆盖而不是增量合并，避免残留已删除文章。
           force_orphan: true
 
@@ -152,7 +147,7 @@ jobs:
             echo ""
             echo "- 内容仓：\`${CONTENT_REPOSITORY}\`"
             echo "- 内容 ref：\`${{ steps.target.outputs.ref }}\`"
-            echo "- 发布分支：\`gh-pages\`"
+            echo "- 发布分支：\`gh-page\`"
             if [ -f content.lock.json ]; then
               echo ""
               echo "<details><summary>content.lock.json</summary>"
