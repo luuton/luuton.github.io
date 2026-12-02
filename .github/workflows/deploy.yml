@@ -123,6 +123,15 @@ jobs:
         env:
           BILI_SESSDATA: ${{ secrets.BILI_SESSDATA }}
 
+      # 关键：Pages 从分支发布时 Jekyll 会忽略以下划线开头的目录，
+      # 而 Astro 的资源全在 dist/_astro/。放入 .nojekyll 让它原样发布。
+      - name: Disable Jekyll processing
+        run: |
+          set -euo pipefail
+          touch dist/.nojekyll
+          test -d dist/_astro || { echo "dist/_astro missing" >&2; exit 1; }
+          test -f dist/.nojekyll
+
       # 把 dist/ 推送到 gh-pages 分支。该分支只含构建产物，
       # 不包含任何 Astro 源码，因此 Jekyll 不会参与解析。
       - name: Deploy to gh-pages
