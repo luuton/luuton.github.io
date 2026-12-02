@@ -1,0 +1,53 @@
+---
+/** 刷题页：题库数据在构建期解析为 JSON，交互逻辑由客户端岛承担。 */
+import QuizApp from "@components/quiz/QuizApp.svelte";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+
+const title = "计算机网络刷题";
+const description =
+	"计算机网络题库单选题刷题：340 道选择题，按章节练习、随机抽题与错题本。";
+---
+
+<MainGridLayout title={title} description={description} page="quiz">
+	<div class="quiz-intro">
+		<h1 class="quiz-intro__title">{title}</h1>
+		<p class="quiz-intro__text">
+			题库来自课程作业与《计网选择题库（含解析）》，共 340 道选择题，按 15 讲分类。
+			练习记录只保存在本机浏览器中，不会上传。
+		</p>
+	</div>
+	<QuizApp client:only="svelte"></QuizApp>
+	<noscript>
+		<div class="quiz-intro">
+			<p class="quiz-intro__text">
+				刷题页需要启用 JavaScript。未启用时可以阅读
+				<a href="/posts/computer-network/计算机网络-题库-2026/" class="link-underline"
+					>题库原文</a
+				>。
+			</p>
+		</div>
+	</noscript>
+</MainGridLayout>
+
+<style>
+	.quiz-intro {
+		margin-bottom: 1rem;
+		padding: 1.25rem 1.5rem;
+		border-radius: var(--shape-corner-l);
+		background: var(--surface-container);
+	}
+
+	.quiz-intro__title {
+		margin: 0 0 0.5rem;
+		font-size: 1.5rem;
+		font-weight: 700;
+		color: var(--on-surface);
+	}
+
+	.quiz-intro__text {
+		margin: 0;
+		font-size: 0.875rem;
+		line-height: 1.7;
+		color: var(--on-surface-variant);
+	}
+</style>

@@ -1,0 +1,82 @@
+{
+	"title": "计算机网络题库（2026 秋）",
+	"source": "src/content/posts/computer network/计算机网络-题库-2026.md",
+	"total": 340,
+	"chapters": [
+		{
+			"id": "L01",
+			"title": "网络组成与分类",
+			"count": 27
+		},
+		{
+			"id": "L02",
+			"title": "网络的性能与架构",
+			"count": 14
+		},
+		{
+			"id": "L03",
+			"title": "网络体系结构",
+			"count": 40
+		},
+		{
+			"id": "L04",
+			"title": "直连网络",
+			"count": 25
+		},
+		{
+			"id": "L05",
+			"title": "可靠传输与媒体接入",
+			"count": 13
+		},
+		{
+			"id": "L06",
+			"title": "局域网",
+			"count": 31
+		},
+		{
+			"id": "L07",
+			"title": "局域网的扩展",
+			"count": 12
+		},
+		{
+			"id": "L08",
+			"title": "网络互联",
+			"count": 61
+		},
+		{
+			"id": "L09",
+			"title": "网络转发",
+			"count": 26
+		},
+		{
+			"id": "L10",
+			"title": "网络路由",
+			"count": 18
+		},
+		{
+			"id": "L11",
+			"title": "高级互联",
+			"count": 10
+		},
+		{
+			"id": "L12",
+			"title": "传输控制",
+			"count": 17
+		},
+		{
+			"id": "L13",
+			"title": "流量控制",
+			"count": 11
+		},
+		{
+			"id": "L14",
+			"title": "拥塞控制",
+			"count": 18
+		},
+		{
+			"id": "L15",
+			"title": "网络应用",
+			"count": 17
+		}
+	]
+}
