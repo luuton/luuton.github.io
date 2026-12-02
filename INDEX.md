@@ -41,7 +41,7 @@
 
 ## CI 对照
 
-GitHub Actions 的 [`ci.yml`](.github/workflows/ci.yml) 运行 Biome、`astro check`、`svelte-check`、清单校验、单元测试，并在 Node.js 26.13.0 上执行 `pnpm build`；Windows 路径回归测试在 `windows-latest` 上单独运行。本地发布前应至少复现同一组命令；部署由 [`deploy.yml`](.github/workflows/deploy.yml) 负责：`main` 每次 push 都会构建并将 `dist/` 发布到仅包含构建产物的 `gh-page` 分支。
+GitHub Actions 的 [`ci.yml`](.github/workflows/ci.yml) 运行 Biome、`astro check`、`svelte-check`、清单校验、单元测试，并在 Node.js 26.13.0 上执行 `pnpm build`；Windows 路径回归测试在 `windows-latest` 上单独运行。本地发布前应至少复现同一组命令；部署由 [`deploy.yml`](.github/workflows/deploy.yml) 负责：`main` 每次 push 都会用本仓库的源码与内容构建，并将 `dist/` 发布到仅包含构建产物的 `gh-page` 分支。
 
 [`deploy.yml.example`](.github/workflows/deploy.yml.example) 是供其他站点配置双仓构建与部署的示例；[`content-validate.yml`](.github/workflows/content-validate.yml) 是供内容仓调用的可复用校验流程。
 
