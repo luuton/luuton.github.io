@@ -1,0 +1,24 @@
+# Luuton Blog
+
+> Record the life
+
+This is the llms.txt file for Luuton Blog. It provides a machine-readable directory of published articles and core pages for Large Language Models.
+
+## Core Pages
+- [Home](https://luuton.github.io/): Main blog entrance and latest post stream.
+- [About](https://luuton.github.io/about/): Author profile, technical stack, and background.
+- [Archive](https://luuton.github.io/archive/): Chronological index of all published writings.
+
+## Articles
+- [免责声明](https://luuton.github.io/posts/announcement/): 在您使用本网站前，请务必仔细阅读并理解以下免责声明。如果您不同意本声明的任何内容，请立即停止访问或使用本网站。
+- [电磁场与电磁波 · 期末复习整合](https://luuton.github.io/posts/electromagnetics/电磁场与电磁波-期末复习整合/): 电磁场与电磁波期末复习：矢量分析、麦克斯韦方程组与边界条件、静电场与恒定电场、恒定磁场、时变场与坡印廷定理、均匀平面波与极化、垂直与斜入射，附第 3/5/6/7 章习题全解。
+- [数字信号处理 · 期末复习整合（2026 秋）](https://luuton.github.io/posts/dsp/数字信号处理-期末复习整合/): DSP 课程期末复习：四个变换、LSI 系统、DFT/FFT、IIR/FIR 设计、随机信号与功率谱估计，附第 3、4 章习题全解与 MATLAB 代码。
+- [微机原理实验复盘：从 MIPS 汇编到 FPGA 软核](https://luuton.github.io/posts/microcomputer-principles-labs/): 微机原理课程四个实验的完整复盘：MIPS 汇编、单周期 CPU、并行 IO 与串行 IO，附关键代码、调试坑点与复现方法。
+- [计算机网络题库（2026 秋）](https://luuton.github.io/posts/computer-network/计算机网络-题库-2026/): 依据课程作业与《计网选择题库（含解析）》整理，共 340 道选择题、52 道综合计算题、18 道简答题，附答案与解析。
+- [《计算机网络》课程知识点整理（2026 秋）](https://luuton.github.io/posts/computer-network/计算机网络-知识点整理-2026/): 依据 2026 秋《计算机网络》教学要求整理的期末复习提纲，涵盖五大部分知识点、计算专题与易混概念对比。
+- [《八重山吹机关——千万丈塔踏破录》(ep1) 资料整理](https://luuton.github.io/posts/bachongshanchui/): 八重山吹第一卷的资料
+- [明日方舟退坑指北](https://luuton.github.io/posts/arknight-guide/): 不要玩明日方舟，会变得不幸.
+- [数据结构资料](https://luuton.github.io/posts/data-structure/): 在学习数据结构课程中积累的资料.
+
+## Full Text Dump
+- [Full Text Archive](https://luuton.github.io/llms-full.txt): Complete, concatenated Markdown content of all public articles for full-context ingestion.

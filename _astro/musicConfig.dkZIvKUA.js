@@ -1,0 +1,1 @@
+import{n as t}from"./config-overlay.BgAGKhtO.js";var r=t("music",{enable:!0,provider:"mixed",meting:{server:"tencent",type:"playlist",id:"9816983252",preload:"none"},defaultVolume:.7,defaultMode:"sequence"});function m(e,i=.7){return Number.isFinite(e)?Math.min(1,Math.max(0,e)):i}export{m as t};
