@@ -32,7 +32,7 @@ function createEmptyState(): QuizState {
 	};
 }
 
-let state = $state<QuizState>(createEmptyState());
+let quizState = $state<QuizState>(createEmptyState());
 let loaded = $state(false);
 
 let mode = $state<Mode>("practice");
@@ -61,7 +61,7 @@ const progressPct = $derived(
 
 function buildPool(): QuizQuestion[] {
 	if (mode === "random") return shuffle(chapters.flatMap((c) => c.questions));
-	if (mode === "wrong") return getWrongQuestions(state, chapters);
+	if (mode === "wrong") return getWrongQuestions(quizState, chapters);
 	const chapter = chapterMap.get(chapterId);
 	return chapter ? chapter.questions.slice() : [];
 }
@@ -89,7 +89,7 @@ function syncFromState() {
 		showExplanation = false;
 		return;
 	}
-	const previous = getQuestionAnswer(state, question.id);
+	const previous = getQuestionAnswer(quizState, question.id);
 	selected = previous ?? null;
 	revealed = previous !== undefined;
 	showExplanation = revealed;
@@ -98,14 +98,14 @@ function syncFromState() {
 function choose(choice: OptionKey) {
 	if (!current || revealed) return;
 	selected = choice;
-	recordAnswer(state, current, choice);
+	recordAnswer(quizState, current, choice);
 	revealed = true;
 	showExplanation = true;
-	state = { ...state };
+	quizState = { ...quizState };
 }
 
 const poolComplete = $derived(
-	pool.every((question) => getQuestionAnswer(state, question.id)),
+	pool.every((question) => getQuestionAnswer(quizState, question.id)),
 );
 
 function next() {
@@ -146,7 +146,7 @@ function optionTone(key: OptionKey): "neutral" | "correct" | "wrong" | "muted" {
 
 function resetProgress() {
 	if (!confirm("确定清空本机保存的全部刷题记录吗？")) return;
-	state = resetState();
+	quizState = resetState();
 	if (mode === "wrong") pool = [];
 	syncFromState();
 }
@@ -154,19 +154,19 @@ function resetProgress() {
 const progressByChapter = $derived.by((): Record<string, ChapterProgress> => {
 	const map: Record<string, ChapterProgress> = {};
 	for (const chapter of chapters) {
-		map[chapter.id] = getChapterProgress(state, chapter);
+		map[chapter.id] = getChapterProgress(quizState, chapter);
 	}
 	return map;
 });
 
 const correctInPool = $derived(
 	pool.filter((question) =>
-		isCorrect(question, getQuestionAnswer(state, question.id) ?? null),
+		isCorrect(question, getQuestionAnswer(quizState, question.id) ?? null),
 	).length,
 );
 const accuracy = $derived(
-	state.stats.answered
-		? Math.round((state.stats.correct / state.stats.answered) * 100)
+	quizState.stats.answered
+		? Math.round((quizState.stats.correct / quizState.stats.answered) * 100)
 		: 0,
 );
 
@@ -195,7 +195,7 @@ function handleKeydown(event: KeyboardEvent) {
 }
 
 onMount(() => {
-	state = loadState();
+	quizState = loadState();
 	pool = buildPool();
 	syncFromState();
 	loaded = true;
@@ -211,9 +211,9 @@ onMount(() => {
 			<span class="quiz-accuracy__label">正确率</span>
 		</div>
 		<div class="quiz-summary__stats">
-			<span>累计作答 <b>{state.stats.answered}</b> 次</span>
-			<span>答对 <b>{state.stats.correct}</b> 次</span>
-			<span>错题本 <b>{Object.keys(state.wrong).length}</b> 题</span>
+			<span>累计作答 <b>{quizState.stats.answered}</b> 次</span>
+			<span>答对 <b>{quizState.stats.correct}</b> 次</span>
+			<span>错题本 <b>{Object.keys(quizState.wrong).length}</b> 题</span>
 			<span class="quiz-summary__total">题库共 {catalogue.total} 题</span>
 		</div>
 		<Button variant="text" size="xsmall" onclick={resetProgress}>
@@ -333,7 +333,7 @@ onMount(() => {
 				{#if listOpen}
 					<div class="quiz-list">
 						{#each pool as question, i (question.id)}
-							{@const answer = getQuestionAnswer(state, question.id)}
+							{@const answer = getQuestionAnswer(quizState, question.id)}
 							<button
 								type="button"
 								class="quiz-list__item"

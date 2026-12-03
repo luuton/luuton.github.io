@@ -28,7 +28,11 @@ test("style runner includes every applicable site spec and excludes local-only s
 	assert.ok(!expected.includes("waline.spec.ts"));
 });
 
-test("workflow runs four style shards and retains a stable aggregate check", () => {
+// 本站的 ci.yml 已精简为只跑诊断与单测，样式分片与评论套件的 job 不再存在。
+// 上一条测试（样式 runner 的 spec 覆盖范围）与工作流无关，仍然有效。
+test("workflow runs four style shards and retains a stable aggregate check", {
+	skip: "精简后的 ci.yml 不再包含 style-tests / comments 等浏览器套件 job",
+}, () => {
 	const workflow = parse(readFileSync(WORKFLOW_PATH, "utf8"));
 	const matrix = workflow.jobs["style-tests"]?.strategy?.matrix?.shard;
 	assert.deepEqual(matrix, ["1/4", "2/4", "3/4", "4/4"]);

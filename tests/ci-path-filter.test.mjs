@@ -96,7 +96,12 @@ function assertClassification(options, expected) {
 	);
 }
 
-test("workflow delegates changed-path outputs to the tested detector", () => {
+// 本站已把 ci.yml 精简为只跑诊断与单测（见该文件头部说明），
+// 原主题的 changed-path 分类 job 与浏览器套件分片不再存在。
+// 检测脚本本身的逻辑测试仍然有效，因此只跳过这条依赖工作流结构的断言。
+test("workflow delegates changed-path outputs to the tested detector", {
+	skip: "精简后的 ci.yml 不再包含 changes job（仅主题开发需要）",
+}, () => {
 	const workflow = parseYaml(readFileSync(WORKFLOW, "utf8"));
 	const classifyStep = workflow.jobs.changes.steps.find(
 		(step) => step.id === "filter",
