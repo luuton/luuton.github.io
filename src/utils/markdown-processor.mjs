@@ -106,7 +106,12 @@ export const siteRemarkPlugins = [
  * 站点统一 Rehype 插件链（单一事实来源）
  */
 export const siteRehypePlugins = [
-	rehypeKatex,
+	// KaTeX 默认的 "htmlAndMathml" 会为每个公式同时输出 HTML 渲染层与 MathML
+	// 语义层，节点数翻倍。长篇公式密集的文章（DSP、电磁场各 2600+ 公式）因此
+	// 产生约 17 万个 DOM 节点，其中 94% 来自 KaTeX，是浏览器内存与滚动的
+	// 主要瓶颈。"mathml" 只输出语义层，由浏览器原生渲染，节点数约降 70%，
+	// 且现代浏览器（含移动端 WebView）均支持。
+	[rehypeKatex, { output: "mathml" }],
 	rehypeSlug,
 	rehypeCollapseGroups,
 	rehypeOptionGroupIds,

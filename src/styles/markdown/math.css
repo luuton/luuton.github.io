@@ -7,3 +7,21 @@
 	padding: var(--m3e-space-2) 0;
 	-webkit-overflow-scrolling: touch;
 }
+
+/*
+ * KaTeX 以 `output: "mathml"` 渲染时（见 src/utils/markdown-processor.mjs），
+ * 行间公式不再生成 `.katex-display` 包裹层，而是直接输出
+ * `<span class="katex"><math display="block">`。
+ * 这里补回原来由 `.katex-display` 提供的块级排版与横向滚动，
+ * 避免长公式撑破文章容器。
+ */
+.custom-md .katex:has(> math[display="block"]) {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+	overflow-y: hidden;
+	margin: var(--m3e-space-4) 0;
+	padding: var(--m3e-space-2) 0;
+	text-align: center;
+	-webkit-overflow-scrolling: touch;
+}

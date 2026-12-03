@@ -45,4 +45,28 @@ export const musicTracks: readonly TrackDescriptor[] = [
 		source: "/assets/music/url/cl.mp3",
 		duration: 242,
 	},
+	{
+		id: "sryzw",
+		title: "三日月の舞 (関西大会突破 Ver.)",
+		artist: "北宇治高校吹奏楽部",
+		cover: "assets/images/music/sryzw.webp",
+		source: "/assets/music/url/sryzw.mp3",
+		duration: 418,
+	},
+	{
+		id: "hengshan",
+		title: "衡山路宛平路",
+		artist: "ChiliChill",
+		cover: "assets/images/music/hengshan.webp",
+		source: "/assets/music/url/衡山路宛平路.mp3",
+		duration: 237,
+	},
+	{
+		id: "colony",
+		title: "コロニーの彼女（I_006A）",
+		artist: "照井順政",
+		cover: "assets/images/music/colony.webp",
+		source: "/assets/music/url/コロニーの彼女（I_006A）.mp3",
+		duration: 144,
+	},
 ];
