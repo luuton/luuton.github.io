@@ -48,9 +48,9 @@ export const animeConfig: AnimeConfig = withUserConfig("anime", {
 
 	/** 主数据源选择 */
 	source: {
-		kind: "local",
-		// provider: "bangumi",
-		// file: "bangumi.json",
+		kind: "snapshot",
+		provider: "bangumi",
+		file: "bangumi.json",
 		// fetchOnDev: true,
 	},
 
@@ -62,8 +62,8 @@ export const animeConfig: AnimeConfig = withUserConfig("anime", {
 	/** 外部提供方配置 */
 	providers: {
 		bangumi: {
-			enable: false,
-			userId: "", // 填入你的 Bangumi 数字 UID 或公开用户名（测试可填 "sai"）
+			enable: true,
+			userId: "luuton", // 填入你的 Bangumi 数字 UID 或公开用户名（测试可填 "sai"）
 			cover: {
 				mode: "remote", // "remote" 远程直链（默认，bgm.tv 无防盗链）| "local" 站内下载缓存 | "none"
 			},

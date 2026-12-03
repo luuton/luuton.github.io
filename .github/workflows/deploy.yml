@@ -65,6 +65,27 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-shirone-astro-assets-${{ hashFiles('pnpm-lock.yaml') }}-
 
+      # 番剧快照在 .gitignore 里（src/data/anime-snapshots/*.json），
+      # 不进版本库，靠缓存跨构建复用，避免每次都重新抓取 Bangumi。
+      - name: Restore anime cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            src/data/anime-snapshots
+            public/assets/anime/covers
+          key: ${{ runner.os }}-shirone-anime-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-shirone-anime-
+
+      # 抓取 Bangumi / B 站追番快照写入 src/data/anime-snapshots/。
+      # 非关键步骤：外部 API 不可达时不能拖垮整站部署——
+      # 快照缺失会自动回退到本地 src/data/anime.ts（animeConfig.fallback）。
+      - name: Sync anime data (best effort)
+        run: pnpm anime:sync --if-stale
+        continue-on-error: true
+        env:
+          BILI_SESSDATA: ${{ secrets.BILI_SESSDATA }}
+
       - name: Build site
         run: pnpm build
         env:

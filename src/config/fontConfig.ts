@@ -80,16 +80,16 @@ export const fontConfig: FontConfig = withUserConfig("font", {
 		},
 
 		// ---------------------------------------------------------------------
-		// 2. 中文 / 日文 CJK 字体（悠哉圆体 Yozai Medium，全量简繁中日韩 100% 覆盖）
+		// 2. 中文 / 日文 CJK 字体（霞鹜文楷轻便版 LXGW WenKai Lite，楷体风格）
 		// ---------------------------------------------------------------------
 		{
-			id: "yozai-cjk",
-			family: "Yozai Medium",
+			id: "lxgw-wenkai-cjk",
+			family: "LXGW WenKai Lite Medium",
 			role: "cjk",
 			source: "local",
 			variants: [
 				{
-					file: "src/assets/fonts/Yozai-Medium.ttf",
+					file: "src/assets/fonts/LXGWWenKaiLite-Medium.ttf",
 					weight: 500,
 					style: "normal",
 				},

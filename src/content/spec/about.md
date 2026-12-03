@@ -5,7 +5,7 @@
 ## 内容方向
 
 - **课程资料**：计算机网络、数字信号处理、电磁场与电磁波、数据结构、微机原理等课程的知识整理与题库
-- **世界设定**：原创小说《八重山吹机关》的资料整理
+- **世界设定**：小说《八重山吹机关》的资料整理
 - **随笔**：游戏、杂谈与日常
 
 ## 关于我
@@ -16,6 +16,7 @@
 ## 技术栈
 
 本站基于 [Astro](https://astro.build/) 与 [Shirone](https://github.com/LyraVoid/Shirone) 主题构建。
+使用字体 [霞鹜文楷 轻便版](https://github.com/lxgw/LxgwWenKai-Lite)
 
 ::github{repo="LyraVoid/Shirone"}
 
