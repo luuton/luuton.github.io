@@ -10,8 +10,6 @@ license:
   enable: false
   author: "Luuton"
 ---
-
-
 ### 免责声明
 
 最后更新日期：**2025-9-18**
@@ -61,5 +59,5 @@ license:
 
 - 如果您对本免责声明有任何疑问，或需要进行知识产权侵权举报，请通过以下方式与我们联系：
 
- [![Email](https://img.shields.io/badge/Email-hust_tungly@outlook.com-blue)](mailto:hust_tungly@outlook.com)
+ [![Email](https://img.shields.io/badge/Email-contact@luuton.cn-blue)](mailto:contact@luuton.cn)
  [![GitHub Issues](https://img.shields.io/github/issues/luuton/luuton.github.io?logo=github)](https://github.com/luuton/luuton.github.io/issues)
