@@ -2,11 +2,14 @@
 #
 # 原文件是 Shirone 主题开发用的完整测试套件（9 个 job、约 50 分钟），
 # 其中 Windows 路径回归、评论系统 Playwright 测试、样式视觉快照分片、
-# npm 包发布验证等只服务于主题本身的开发，对把主题当博客用的本站没有意义，
-# 且每次 push 都会与 deploy 并行消耗 Actions 额度。
+# npm 包发布验证等只服务于主题本身的开发，对把主题当博客用的本站没有意义。
 #
-# 保留：Astro 诊断、TypeScript 声明检查、Svelte 诊断、单元测试。
-# 这些能在部署前挡住配置错误（如 fontConfig / animeConfig / markdown 插件链）。
+# 部署不在这里：Cloudflare Pages 连接 Git 仓库后会自动构建部署，
+# 因此本工作流只做验证，不产出部署产物，也不写入任何分支。
+#
+# 保留：Astro 诊断、TypeScript 声明检查、Svelte 诊断、单元测试、生产构建。
+# 这些能在 Cloudflare 构建失败之前挡住配置错误
+# （如 fontConfig / animeConfig / markdown 插件链）。
 #
 # 备份见 git 历史；需要恢复完整套件时从主题上游取回即可。
 
@@ -66,3 +69,9 @@ jobs:
 
       - name: Run unit tests
         run: node --test "tests/**/*.test.mjs"
+
+      # 生产构建验证。部署由 Cloudflare Pages 自己完成（连接 Git 自动构建），
+      # 这一步只是提前发现「本地能跑、CI 环境构建不了」的问题——
+      # 例如缺失的依赖、字体子集化失败、pagefind 索引异常。
+      - name: Build production site
+        run: pnpm build
