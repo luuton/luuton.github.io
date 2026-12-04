@@ -111,6 +111,29 @@ jobs:
           # 每次构建都是全量产物，强制覆盖而不是增量合并，避免残留已删除文章。
           force_orphan: true
 
+      # ───────────────────────────────────────────────────────────────────────
+      # Cloudflare Pages（可选，与 GitHub Pages 并行）
+      #
+      # 只上传已构建好的 dist/，Cloudflare 不参与构建，因此绕开了
+      # 「Pages 构建镜像的 Node 版本滞后于主题 required >=26.13.0」这一风险。
+      #
+      # 启用方式（任一未配置时该步骤自动跳过，不影响 GitHub Pages 部署）：
+      #   1. 在 Cloudflare 控制台创建 Pages 项目（Direct Upload 模式，不要连 Git）；
+      #   2. 仓库 Settings > Secrets and variables > Actions 配置：
+      #        CLOUDFLARE_API_TOKEN   —— 权限：Account.Cloudflare Pages: Edit
+      #        CLOUDFLARE_ACCOUNT_ID  —— 控制台右侧栏的 Account ID
+      #      Variables（非 Secret）里配置：
+      #        CLOUDFLARE_PROJECT_NAME —— Pages 项目名
+      #   3. 如需自定义域名，在 Pages 项目的 Custom domains 里添加。
+      # ───────────────────────────────────────────────────────────────────────
+      - name: Deploy to Cloudflare Pages
+        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && vars.CLOUDFLARE_PROJECT_NAME != '' }}
+        uses: cloudflare/wrangler-action@da0e0dfe58b7a431659754fdf3f186c529afbe65 # v3.14.1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.CLOUDFLARE_PROJECT_NAME }} --branch=main
+
       - name: Summarize
         if: always()
         run: |
@@ -120,4 +143,12 @@ jobs:
             echo ""
             echo "- 源码 commit：\`${GITHUB_SHA}\`"
             echo "- 发布分支：\`gh-page\`"
+            if [ -n "${CF_ENABLED}" ]; then
+              echo "- Cloudflare Pages：\`${CF_PROJECT}\`"
+            else
+              echo "- Cloudflare Pages：未配置（跳过）"
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
+        env:
+          CF_ENABLED: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && vars.CLOUDFLARE_PROJECT_NAME != '' }}
+          CF_PROJECT: ${{ vars.CLOUDFLARE_PROJECT_NAME }}

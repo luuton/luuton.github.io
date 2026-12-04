@@ -1,0 +1,77 @@
+# 手动抓取 Bangumi 追番快照并提交回仓库。
+#
+# 为什么需要这个工作流：
+#   Cloudflare Pages 用 `pnpm build` 构建，不会联网抓取 Bangumi；
+#   快照必须作为普通文件存在仓库里，构建时才能读到。
+#   而本机（国内网络）访问 api.bgm.tv 常常 TLS 被重置，抓不到数据。
+#   GitHub Actions 的海外节点可以正常访问，因此把抓取放在这里做。
+#
+# 使用方式：
+#   Actions 页面 → Sync anime snapshot → Run workflow
+#   跑完后 `src/data/anime-snapshots/bangumi.json` 会被提交到 main，
+#   进而触发 Cloudflare Pages 重新构建。
+#
+# 建议：追番有较大变动时手动跑一次；也可配合 schedule 定期刷新。
+
+name: Sync anime snapshot
+
+on:
+  workflow_dispatch:
+  # 如需定期自动刷新，取消下面注释（每月 1 日 04:17 UTC）。
+  # 注意：每次运行都会产生一个提交，请按需启用。
+  # schedule:
+  #   - cron: "17 4 1 * *"
+
+concurrency:
+  group: sync-anime
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    name: Fetch and commit snapshot
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v4.1.0
+        with:
+          run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.3.0
+        with:
+          node-version: 26.13.0
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --prefer-offline
+
+      - name: Fetch Bangumi snapshot
+        run: pnpm anime:sync --provider bangumi
+
+      - name: Commit snapshot
+        run: |
+          set -euo pipefail
+          if [ ! -f src/data/anime-snapshots/bangumi.json ]; then
+            echo "未生成快照文件，终止" >&2
+            exit 1
+          fi
+          count=$(node -e "console.log(JSON.parse(require('fs').readFileSync('src/data/anime-snapshots/bangumi.json','utf8')).items.length)")
+          echo "抓到 $count 部番剧"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/anime-snapshots/bangumi.json
+          if git diff --staged --quiet; then
+            echo "快照无变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "chore(anime): 更新 Bangumi 追番快照（$count 部）"
+          git push origin HEAD:main

@@ -51,7 +51,11 @@ src/generated/local-icon-collections.ts
 *.iml
 
 # anime snapshot data & downloaded covers
-src/data/anime-snapshots/*.json
+#
+# 快照需要提交进仓库：Cloudflare Pages / 其他 Git 构建平台拿不到本地生成的文件，
+# 且构建时不联网抓取 Bangumi（外部 API 不可用会拖垮整站部署）。
+# 追番数据更新后执行 `pnpm anime:sync --provider bangumi` 再提交本文件即可。
+!src/data/anime-snapshots/*.json
 public/assets/anime/covers/*
 !public/assets/anime/covers/.gitkeep
 

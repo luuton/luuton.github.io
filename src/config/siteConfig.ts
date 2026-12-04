@@ -10,7 +10,7 @@ import { withUserConfig } from "../utils/config-overlay.ts";
  * 类型见 src/types/config.ts。
  */
 export const siteConfig: SiteConfig = withUserConfig("site", {
-	site: "https://luuton.github.io/",
+	site: "https://blog.luuton.cn/",
 	base: "/",
 	title: "Luuton Blog",
 	subtitle: "Record the life",
@@ -85,11 +85,7 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 			// 仅在首页 Banner 中显示，标题与副标题会上下居中排列。
 			enable: true,
 			title: "Welcome to luuton's blog!",
-			subtitle: [
-				"Fuck HUST EIC",
-				"明德厚学，求是创新",
-				"你能做的，岂止如此",
-			],
+			subtitle: ["Fuck HUST EIC", "明德厚学，求是创新", "你能做的，岂止如此"],
 			typewriter: {
 				// 副标题逐字显示；关闭后直接显示完整副标题。
 				enable: true,
